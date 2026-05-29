@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brasserie Ons Gheluk — Vestingstad Heusden</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lora:ital,wght@0,300;0,400;1,300;1,400&family=Open+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bourgogne: #5C1A28;
+      --bourgogne-mid: #7A2336;
+      --goud: #C4943A;
+      --steen: #E8DFD0;
+      --warm: #F6F1E8;
+      --donker: #1A0E0E;
+    }
+    body { font-family: 'Open Sans', sans-serif; background: var(--warm); color: var(--donker); }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(92,26,40,0.98); backdrop-filter: blur(4px);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 52px; height: 68px;
+    }
+    .nav-logo { font-family: 'Cinzel', serif; color: var(--steen); font-size: 1rem; letter-spacing: 0.12em; }
+    .nav-logo span { color: var(--goud); }
+    nav ul { list-style: none; display: flex; gap: 38px; }
+    nav ul li a { text-decoration: none; color: rgba(232,223,208,0.7); font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase; transition: color 0.2s; font-weight: 400; }
+    nav ul li a:hover { color: var(--goud); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      background: var(--bourgogne);
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden; padding: 100px 52px 80px;
+    }
+    /* decoratieve wapenschildvorm */
+    .shield-deco {
+      position: absolute; right: 80px; top: 50%; transform: translateY(-50%);
+      width: 320px; height: 380px; opacity: 0.06;
+    }
+    .shield-deco svg { width: 100%; height: 100%; }
+    /* subtiele wandschildering-textuur hints */
+    .fresco-hint {
+      position: absolute; left: 0; top: 0; right: 0; bottom: 0;
+      background: repeating-linear-gradient(45deg, transparent, transparent 80px, rgba(196,148,58,0.02) 80px, rgba(196,148,58,0.02) 81px);
+      pointer-events: none;
+    }
+    .hero-inner { max-width: 680px; position: relative; z-index: 2; text-align: left; }
+    .hero-stamp {
+      display: inline-flex; align-items: center; gap: 12px;
+      border: 1px solid rgba(196,148,58,0.4); padding: 8px 20px; margin-bottom: 28px;
+    }
+    .hero-stamp span { font-family: 'Cinzel', serif; font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--goud); }
+    h1 { font-family: 'Cinzel', serif; color: var(--steen); font-size: clamp(2.6rem, 4.5vw, 4rem); line-height: 1.12; font-weight: 600; margin-bottom: 28px; }
+    h1 em { color: var(--goud); font-style: italic; font-family: 'Lora', serif; font-weight: 300; }
+    .hero-sub { color: rgba(232,223,208,0.7); font-size: 1.05rem; line-height: 1.72; margin-bottom: 44px; font-weight: 300; max-width: 520px; }
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn-goud {
+      background: var(--goud); color: white; padding: 14px 36px;
+      font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase;
+      font-family: 'Open Sans', sans-serif; font-weight: 500; text-decoration: none;
+      transition: background 0.2s; border: none; cursor: pointer;
+    }
+    .btn-goud:hover { background: #a87e2c; }
+    .btn-rand {
+      background: transparent; color: var(--steen); padding: 14px 36px;
+      font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase;
+      border: 1px solid rgba(232,223,208,0.3); font-family: 'Open Sans', sans-serif;
+      font-weight: 300; text-decoration: none; transition: border-color 0.2s;
+    }
+    .btn-rand:hover { border-color: var(--goud); color: var(--goud); }
+
+    /* STRIP */
+    .strip { background: var(--goud); display: flex; }
+    .strip-item { flex: 1; padding: 28px 20px; text-align: center; border-right: 1px solid rgba(255,255,255,0.2); }
+    .strip-item:last-child { border-right: none; }
+    .strip-num { font-family: 'Cinzel', serif; font-size: 1.8rem; color: white; }
+    .strip-lbl { font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.75); margin-top: 4px; }
+
+    /* SECTIONS */
+    section { padding: 96px 52px; }
+    .tag {
+      font-size: 0.67rem; letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--goud); margin-bottom: 14px; display: flex; align-items: center; gap: 10px;
+    }
+    .tag::before { content: ''; width: 24px; height: 1px; background: var(--goud); display: block; }
+    h2 { font-family: 'Cinzel', serif; font-size: clamp(1.8rem, 3vw, 2.6rem); color: var(--bourgogne); line-height: 1.2; margin-bottom: 24px; }
+
+    /* VERHAAL */
+    .verhaal-s { background: white; }
+    .verhaal-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .pand-visual {
+      background: var(--bourgogne); aspect-ratio: 3/4; display: flex;
+      flex-direction: column; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .fresco-grid {
+      position: absolute; inset: 0;
+      background: repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(196,148,58,0.06) 40px, rgba(196,148,58,0.06) 41px),
+                  repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(196,148,58,0.06) 40px, rgba(196,148,58,0.06) 41px);
+    }
+    .pand-info { position: relative; z-index: 2; text-align: center; padding: 32px; }
+    .pand-icon { font-size: 2.2rem; margin-bottom: 16px; }
+    .pand-year { font-family: 'Cinzel', serif; font-size: 3.6rem; color: var(--steen); line-height: 1; }
+    .pand-era { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(232,223,208,0.5); margin-top: 6px; }
+    .pand-divider { width: 40px; height: 1px; background: rgba(196,148,58,0.4); margin: 20px auto; }
+    .pand-name { font-family: 'Lora', serif; font-size: 1.1rem; color: var(--goud); font-style: italic; }
+    .verhaal-text p { color: #555; line-height: 1.8; font-weight: 300; font-size: 1rem; margin-bottom: 20px; }
+    .verhaal-text strong { color: var(--bourgogne); font-weight: 500; }
+    .kenmerken { display: flex; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
+    .kenmerk {
+      background: var(--steen); padding: 8px 16px; font-size: 0.75rem;
+      letter-spacing: 0.1em; text-transform: uppercase; color: var(--bourgogne); font-weight: 500;
+    }
+
+    /* RUIMTES */
+    .ruimtes-s { background: var(--steen); }
+    .ruimtes-inner { max-width: 1100px; margin: 0 auto; }
+    .ruimtes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 48px; }
+    .ruimte {
+      background: white; padding: 40px 32px; border-top: 3px solid var(--bourgogne);
+      position: relative;
+    }
+    .ruimte-nr { font-family: 'Cinzel', serif; font-size: 0.7rem; letter-spacing: 0.22em; color: var(--goud); margin-bottom: 14px; text-transform: uppercase; }
+    .ruimte-naam { font-family: 'Cinzel', serif; font-size: 1.25rem; color: var(--bourgogne); margin-bottom: 16px; }
+    .ruimte-desc { color: #666; font-size: 0.9rem; line-height: 1.65; font-weight: 300; }
+    .ruimte-detail { margin-top: 18px; font-size: 0.78rem; color: var(--goud); letter-spacing: 0.08em; font-style: italic; }
+
+    /* FRESCO */
+    .fresco-s { background: var(--bourgogne-mid); }
+    .fresco-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .fresco-s .tag { color: var(--goud); }
+    .fresco-s h2 { color: var(--steen); }
+    .fresco-text p { color: rgba(232,223,208,0.7); line-height: 1.78; font-weight: 300; font-size: 1rem; margin-bottom: 20px; }
+    .fresco-text strong { color: var(--goud); font-weight: 500; }
+    .fresco-visual {
+      background: rgba(0,0,0,0.2); aspect-ratio: 1/1; display: flex;
+      flex-direction: column; align-items: center; justify-content: center; padding: 48px;
+    }
+    .fresco-quote { font-family: 'Lora', serif; font-size: 1.4rem; color: var(--steen); font-style: italic; text-align: center; line-height: 1.6; }
+    .fresco-quote::before { content: '"'; font-size: 3rem; color: var(--goud); display: block; line-height: 0.8; margin-bottom: 12px; }
+
+    /* MENU */
+    .menu-s { background: white; }
+    .menu-inner { max-width: 1000px; margin: 0 auto; }
+    .menu-intro { color: #666; max-width: 480px; line-height: 1.7; margin-bottom: 52px; font-weight: 300; }
+    .menu-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+    .menu-blok-title { font-family: 'Cinzel', serif; font-size: 1.1rem; color: var(--bourgogne); margin-bottom: 24px; padding-bottom: 12px; border-bottom: 1px solid rgba(92,26,40,0.12); }
+    .menu-regel { display: flex; justify-content: space-between; margin-bottom: 16px; align-items: baseline; }
+    .menu-info { flex: 1; }
+    .menu-naam { font-size: 0.97rem; color: var(--donker); margin-bottom: 3px; }
+    .menu-omschr { font-size: 0.8rem; color: #888; font-weight: 300; }
+    .menu-prijs { font-size: 0.9rem; color: var(--bourgogne); font-weight: 500; margin-left: 16px; white-space: nowrap; }
+
+    /* CONTACT */
+    .contact-s { background: var(--donker); padding: 96px 52px; text-align: center; }
+    .contact-s h2 { font-family: 'Cinzel', serif; color: var(--steen); font-size: clamp(1.8rem, 3vw, 2.6rem); margin-bottom: 14px; }
+    .contact-s h2 em { color: var(--goud); font-style: italic; font-family: 'Lora', serif; }
+    .contact-s > p { color: rgba(232,223,208,0.5); margin-bottom: 52px; font-weight: 300; font-size: 1rem; }
+    .contact-rij { max-width: 780px; margin: 0 auto 48px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+    .c-label { font-size: 0.65rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--goud); margin-bottom: 10px; font-weight: 500; }
+    .c-waarde { color: var(--steen); font-size: 0.9rem; line-height: 1.55; font-weight: 300; }
+    .res-btn {
+      background: var(--goud); color: white; padding: 15px 44px;
+      font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase;
+      font-family: 'Open Sans', sans-serif; font-weight: 500; text-decoration: none;
+      display: inline-block; transition: background 0.2s;
+    }
+    .res-btn:hover { background: #a87e2c; }
+    footer { background: #0F0609; padding: 22px 52px; text-align: center; }
+    footer p { color: rgba(232,223,208,0.2); font-size: 0.75rem; letter-spacing: 0.06em; }
+
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; }
+      nav ul { display: none; }
+      .hero { padding: 100px 24px 60px; }
+      section { padding: 64px 24px; }
+      .strip { flex-wrap: wrap; }
+      .strip-item { min-width: 50%; }
+      .verhaal-inner, .fresco-inner { grid-template-columns: 1fr; gap: 40px; }
+      .ruimtes-grid, .menu-duo, .contact-rij { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Brasserie <span>Ons Gheluk</span></div>
+  <ul>
+    <li><a href="#verhaal">Het Pand</a></li>
+    <li><a href="#ruimtes">Ruimtes</a></li>
+    <li><a href="#fresco">Muurschilderingen</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#contact">Reserveren</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="fresco-hint"></div>
+  <div class="shield-deco">
+    <svg viewBox="0 0 200 240" fill="none">
+      <path d="M100 10 L190 50 L190 140 Q190 200 100 230 Q10 200 10 140 L10 50 Z" stroke="white" stroke-width="3" fill="none"/>
+      <path d="M100 35 L170 65 L170 135 Q170 182 100 208 Q30 182 30 135 L30 65 Z" stroke="white" stroke-width="1.5" fill="none" stroke-dasharray="4,4"/>
+    </svg>
+  </div>
+  <div class="hero-inner">
+    <div class="hero-stamp"><span>Vismarkt 9 · Vestingstad Heusden</span></div>
+    <h1>Vijf eeuwen<br>aan tafel in<br><em>Heusden</em></h1>
+    <p class="hero-sub">In een pand uit de zeventiende eeuw, midden in de schitterend gerestaureerde vestingstad Heusden, verwelkomt Brasserie Ons Gheluk u voor brasserie, taveerne en wijnkelder.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-goud">Reserveer een tafel</a>
+      <a href="#ruimtes" class="btn-rand">Bekijk de ruimtes</a>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="strip-item">
+    <div class="strip-num">17e</div>
+    <div class="strip-lbl">Eeuws pand</div>
+  </div>
+  <div class="strip-item">
+    <div class="strip-num">3</div>
+    <div class="strip-lbl">Unieke ruimtes</div>
+  </div>
+  <div class="strip-item">
+    <div class="strip-num">1880</div>
+    <div class="strip-lbl">Muurschilderingen</div>
+  </div>
+  <div class="strip-item">
+    <div class="strip-num">Rijks-<br style="line-height:0">monument</div>
+    <div class="strip-lbl">Vestingstad Heusden</div>
+  </div>
+</div>
+
+<section class="verhaal-s" id="verhaal">
+  <div class="verhaal-inner">
+    <div class="pand-visual">
+      <div class="fresco-grid"></div>
+      <div class="pand-info">
+        <div class="pand-icon">🏛️</div>
+        <div class="pand-year">1600s</div>
+        <div class="pand-era">Vestingstad Heusden</div>
+        <div class="pand-divider"></div>
+        <div class="pand-name">Brasserie Ons Gheluk</div>
+      </div>
+    </div>
+    <div class="verhaal-text">
+      <div class="tag">Het Pand</div>
+      <h2>Een pand met<br>een levend verleden</h2>
+      <p>Aan de Vismarkt in het hart van de vestingstad Heusden staat een pand dat de eeuwen heeft getrotseerd. Gebouwd in de <strong>zeventiende eeuw</strong>, verborgen achter de karakteristieke gevels van een van de best bewaarde vestingsteden van Nederland.</p>
+      <p>De muren spreken. Letterlijk: de bijzondere <strong>muurschilderingen van de Heusdense schilder Petrus van Engelen</strong> (1880–1961) zijn nog altijd aanwezig in de brasserie — een uniek artistiek erfgoed dat de sfeer van een andere tijd ademt.</p>
+      <p>Beneden ligt de middeleeuwse wijnkelder, gehouwen in het fundament van het pand — een gewelfd, stenen ruimte die geschiedenis inademt bij elke stap.</p>
+      <div class="kenmerken">
+        <span class="kenmerk">Vestingstad</span>
+        <span class="kenmerk">Muurschilderingen 1880</span>
+        <span class="kenmerk">Middeleeuwse kelder</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ruimtes-s" id="ruimtes">
+  <div class="ruimtes-inner">
+    <div class="tag">Drie Ruimtes</div>
+    <h2>De Brasserie, De Taveerne<br>& De Wijnkelder</h2>
+    <div class="ruimtes-grid">
+      <div class="ruimte">
+        <div class="ruimte-nr">Ruimte I</div>
+        <div class="ruimte-naam">De Brasserie</div>
+        <div class="ruimte-desc">De grote eetzaal met de unieke muurschilderingen van Petrus van Engelen aan de wanden. Hoge plafonds, warm licht, en een brasserie-sfeer die avond na avond smaken en verhalen samenbrengt. Ideaal voor grotere gezelschappen en live muziek.</div>
+        <div class="ruimte-detail">Voor grotere gezelschappen &amp; events</div>
+      </div>
+      <div class="ruimte">
+        <div class="ruimte-nr">Ruimte II</div>
+        <div class="ruimte-naam">De Taveerne</div>
+        <div class="ruimte-desc">Een intieme ruimte voor kleine gezelschappen, met een eigen bar en een sfeer die terugvoert naar de oude kroegen van de vestingstad. Hier spreekt de Heusdense bouwtraditie direct tot u vanuit de stenen.</div>
+        <div class="ruimte-detail">Eigen bar · Kleine groepen</div>
+      </div>
+      <div class="ruimte">
+        <div class="ruimte-nr">Ruimte III</div>
+        <div class="ruimte-naam">De Wijnkelder</div>
+        <div class="ruimte-desc">Onder het pand, diep in de middeleeuwse fundering, ligt de gewelfde wijnkelder. Een ruimte voor koffie, zakelijke besprekingen of een besloten borrel — omringd door stenen muren die hun eigen verhaal vertellen.</div>
+        <div class="ruimte-detail">Gewelfd · Zakelijk &amp; Intiem</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="fresco-s" id="fresco">
+  <div class="fresco-inner">
+    <div class="fresco-text">
+      <div class="tag">Erfgoed</div>
+      <h2>De muurschilderingen<br>van Van Engelen</h2>
+      <p>Petrus van Engelen (1880–1961) was een Heusdense schilder die zijn sporen naliet in de gebouwen van de vestingstad. De fresco's aan de wanden van Ons Gheluk zijn niet zomaar decoratie — ze zijn een <strong>artistiek document</strong> van het Heusden dat hij kende.</p>
+      <p>Zij dineren met u mee: elk bezoek aan Ons Gheluk is ook een ontmoeting met de kunstenaarszielen die dit gebouw bewoonden. Nergens in Heusden eet u onder een meer bijzonder plafond.</p>
+    </div>
+    <div class="fresco-visual">
+      <div class="fresco-quote">Hier dineer je niet alleen — je dineet met de geschiedenis van Heusden</div>
+    </div>
+  </div>
+</section>
+
+<section class="menu-s" id="menu">
+  <div class="menu-inner">
+    <div class="tag">Keuken</div>
+    <h2>Bourgondisch genieten,<br>seizoen na seizoen</h2>
+    <p class="menu-intro">Eerlijke smaken, klassieke bereidingen en een wijnkaart samengesteld met dezelfde aandacht als het gebouw is bewaard.</p>
+    <div class="menu-duo">
+      <div>
+        <div class="menu-blok-title">Brasserie</div>
+        <div class="menu-regel">
+          <div class="menu-info">
+            <div class="menu-naam">Uiensoep gegratineerd</div>
+            <div class="menu-omschr">Zoet-hartige soep, croutons, Comté</div>
+          </div>
+          <div class="menu-prijs">€9,50</div>
+        </div>
+        <div class="menu-regel">
+          <div class="menu-info">
+            <div class="menu-naam">Vestingse Stoofpot</div>
+            <div class="menu-omschr">Langzaam gegaard, seizoensgroenten, brood</div>
+          </div>
+          <div class="menu-prijs">€21,50</div>
+        </div>
+        <div class="menu-regel">
+          <div class="menu-info">
+            <div class="menu-naam">Côte de Boeuf</div>
+            <div class="menu-omschr">Gerijpt rund, eigen jus, friet, salade</div>
+          </div>
+          <div class="menu-prijs">€32,00</div>
+        </div>
+        <div class="menu-regel">
+          <div class="menu-info">
+            <div class="menu-naam">Crème Brûlée Ons Gheluk</div>
+            <div class="menu-omschr">Klassiek, Bourbon vanille</div>
+          </div>
+          <div class="menu-prijs">€8,50</div>
+        </div>
+      </div>
+      <div>
+        <div class="menu-blok-title">Wijn &amp; Proeven</div>
+        <div class="menu-regel">
+          <div class="menu-info">
+            <div class="menu-naam">Kaasplank Maasplassen</div>
+            <div class="menu-omschr">5 kazen, druiven, vijgenjam, noten</div>
+          </div>
+          <div class="menu-prijs">€17,50</div>
+        </div>
+        <div class="menu-regel">
+          <div class="menu-info">
+            <div class="menu-naam">Charcuterie Vestingstad</div>
+            <div class="menu-omschr">Selectie vleeswaren, cornichons, mosterd</div>
+          </div>
+          <div class="menu-prijs">€15,50</div>
+        </div>
+        <div class="menu-regel">
+          <div class="menu-info">
+            <div class="menu-naam">Wijn &amp; Spijs arrangement</div>
+            <div class="menu-omschr">Driemaal wijn gematcht aan 3 gangen</div>
+          </div>
+          <div class="menu-prijs">€46,00</div>
+        </div>
+        <div class="menu-regel">
+          <div class="menu-info">
+            <div class="menu-naam">Kelder Borrel</div>
+            <div class="menu-omschr">Borrelhapjes + 2 glazen wijn in de wijnkelder</div>
+          </div>
+          <div class="menu-prijs">€22,50</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact-s" id="contact">
+  <h2>Reserveer uw <em>tafel</em></h2>
+  <p>Wij verwelkomen u graag in de vestingstad — in een pand dat al eeuwen gasten ontvangt.</p>
+  <div class="contact-rij">
+    <div>
+      <div class="c-label">Adres</div>
+      <div class="c-waarde">Vismarkt 9<br>5256 BC Heusden</div>
+    </div>
+    <div>
+      <div class="c-label">Contact</div>
+      <div class="c-waarde">ons.gheluk@hetnet.nl<br>0416 – 66 01 01</div>
+    </div>
+    <div>
+      <div class="c-label">Openingstijden</div>
+      <div class="c-waarde">Di–Zo: 11:00 – 22:00<br>Ma: gesloten</div>
+    </div>
+  </div>
+  <a href="mailto:ons.gheluk@hetnet.nl" class="res-btn">Stuur een bericht</a>
+</section>
+
+<footer>
+  <p>© 2024 Brasserie Ons Gheluk · Vismarkt 9, 5256 BC Heusden</p>
+</footer>
+
+</body>
+</html>
